@@ -139,6 +139,25 @@ Sync-adapter XML may still reference `com.osp.app.signin`; runtime provider call
 - Logcat: search `AccountManagerProvider` / `SignatureInfoDbHelper`. Those lines mean the account patch did not apply; update to the [latest release](https://github.com/bigyank/morphe-patches-samsung/releases/latest).
 - Uninstall stock Health before installing the patched APK.
 
+### "This browser is not supported" during sign-in
+
+The patch deliberately breaks Health's direct line to the Samsung account app
+(its provider rejects re-signed APKs), so sign-in runs through Health's web
+fallback. Samsung's sign-in SDK only issues a valid web-login token when the
+device has a browser app it whitelists — **stable Google Chrome** or **Samsung
+Internet**. Without one, the fallback page rejects *any* browser with "this
+browser is not supported", no matter how new it is. Firefox forks, Brave,
+Edge and Chrome Beta/Dev are **not** on Samsung's list.
+
+**Fix (confirmed working):** install stock **Google Chrome** from the Play
+Store and update **Android System WebView**, then retry the Health sign-in.
+
+> [!NOTE]
+> After finishing the sign-in in the browser, the automatic redirect back
+> into Health may not fire (the callback actions carry the Samsung account
+> package name that the patch renames in the dex). Just reopen Health — it
+> picks up the login.
+
 ---
 
 ## Important notes
