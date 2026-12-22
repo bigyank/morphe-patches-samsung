@@ -18,6 +18,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "7.1.4.003",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "7.00.6.011",
               "versionCodes": null,
               "isExperimental": false,
@@ -66,6 +73,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "7.1.4.003",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "7.00.6.011",
               "versionCodes": null,
               "isExperimental": false,
@@ -113,6 +127,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "7.1.4.003",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
             {
               "version": "7.00.6.011",
               "versionCodes": null,
