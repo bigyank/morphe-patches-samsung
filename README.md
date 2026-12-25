@@ -43,9 +43,9 @@ https://github.com/bigyank/morphe-patches-samsung
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.6.0](https://github.com/bigyank/morphe-patches-samsung/releases/tag/v1.6.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;3 patches total
+> **[v1.7.0](https://github.com/bigyank/morphe-patches-samsung/releases/tag/v1.7.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
 <details open>
-<summary>📦 Samsung Health&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<summary>📦 Samsung Health&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -53,10 +53,14 @@ https://github.com/bigyank/morphe-patches-samsung
 | 7.1.4.003 | 7.00.6.011 | 7.00.0.107 | 6.32.0.001 | 6.31.3.013 |
 | :---: | :---: | :---: | :---: | :---: |
 
+🧪 **Any other build** (experimental): Unconfirmed build — not verified to work. Try it and please report back.
+
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Bypass Samsung Account provider checks](#bypass-samsung-account-provider-checks) | Replaces com.osp.app.signin with com.notsamsung.dummy in dex and disables Samsung Account's signature-checked provider lookups, so login works on a re-signed build. |  |
 | [Disable Knox integrity checks](#disable-knox-integrity-checks) | Bypass Knox, root, warranty bit, and SAK checks so Samsung Health runs on Knox-tripped devices (0x1) without root. |  |
+| [Disable Samsung diagnostics](#disable-samsung-diagnostics) | Stops Samsung analytics and diagnostic telemetry from leaving the device: null-routes the Samsung Analytics (di.atlas.samsung.com) collector and no-ops the DiagMonAgent report writers. Events are no longer uploaded. No-ops on builds without these telemetry anchors. |  |
+| [Health data sharing on non-Samsung phones](#health-data-sharing-on-non-samsung-phones) | Lets Health data sharing open on non-Samsung phones: the sharing screens' device-maker checks read as Samsung while every other maker check is untouched, and Samsung's country check stays. No-op on Samsung phones and on builds where the sharing checks are absent or shaped differently. |  |
 | [Hide home promotion panel](#hide-home-promotion-panel) | Removes the Discover+ advertising card from the home screen by replicating the app's own offline early-exit in the promotion load path. No-ops on builds without the promotion package. |  |
 
 </details>
