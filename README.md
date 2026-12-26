@@ -171,7 +171,7 @@ The account patch sends sign-in through the browser. Samsung's sign-in SDK opens
 
 Every name on that path is obfuscated per build, so the patch reads the shapes from the bytecode (the callback slot from the receiver's own dispatch, the callback function from the screen that registers it, and its public accessor for the captured screen) and skips itself with a log line if any of them differ.
 
-Desktop-verified on 7.1.4.003; on-device confirmation is pending, so it ships in the **v1.8.0-dev.1 pre-release** rather than the latest stable — please report whether the tab closes for you. It takes effect on **7.1.4.003 only**: on the four older supported builds (7.00.6.011 down to 6.31.3.013) the sign-in hand-off is shaped differently, so the patch skips itself there and the tab stays open as before.
+Device-verified on 7.1.4.003 (Knox 0x1): after you sign in through the browser tab, the tab closes and Health comes back on its own. It takes effect on **7.1.4.003 only**: on the four older supported builds (7.00.6.011 down to 6.31.3.013) the sign-in hand-off is shaped differently, so the patch skips itself there and the tab stays open as before.
 
 </details>
 
@@ -209,9 +209,9 @@ Store and update **Android System WebView**, then retry the Health sign-in.
 > Health used to finish the login behind the browser tab and only show it
 > once you closed the tab. **Return to Health after browser sign-in** brings
 > Health back as soon as the browser hands over the result and dismisses the
-> tab. It is in the v1.8.0-dev.1 pre-release and desktop-verified only so
-> far — if the tab still stays open on a bundle from that pre-release,
-> please report it.
+> tab (v1.8.0+, Health 7.1.4.003 only — on older builds the tab still stays
+> open). If it still stays open on the latest release with 7.1.4.003, please
+> report it.
 
 ---
 
