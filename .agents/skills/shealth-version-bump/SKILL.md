@@ -86,8 +86,8 @@ stubbers no-op on zero matches — so the report has two classes:
 | OOBE scans (`oobe_knox_popup_launcher`, `home_app_close_root_check`, `knox_handler_viewmodel_*`, `rooted_file_check`) at 0 hits | OOBE restructured after 6.32; zero hits verified fine on 7.00.0.107 |
 | `promotion_display_path` at 0 hits | Build ships no Discover+ ad package — `hideHomePromotionPanelPatch` no-ops by design |
 | `diagnostics_sa_endpoint_strings` / `diagnostics_diagmon_strings` at 0 hits | Build ships no Samsung Analytics SDK / DiagMon bridge — `disableSamsungDiagnosticsPatch` no-ops by design |
-| `health_sharing_gates` at 0 hits | Build predates Health data sharing — `enableHealthDataSharingPatch` no-ops by design. Non-zero but the patched build fails `health_sharing_forced` in stage 4 means a sharing screen's shape drifted and was skipped |
-| `signin_return_handoff` at 0 hits | The browser sign-in hand-off is shaped differently on this build — `returnToAppAfterWebSignInPatch` no-ops by design. The report's detail line names the shape that drifted; fix the discovery step in `SignInReturnPatch.kt`, never hardcode the obfuscated names |
+| `health_sharing_gates` at 0 hits | Build predates Health data sharing — `enableHealthDataSharingPatch` no-ops by design. Non-zero but the patched build fails `health_sharing_forced` in stage 4 means a sharing screen's shape drifted and was skipped — the case on 6.32.0.001 and 6.31.3.013 (`no sharing check takes the DeepLinkIntent`) |
+| `signin_return_handoff` at 0 hits | The browser sign-in hand-off is shaped differently on this build — `returnToAppAfterWebSignInPatch` no-ops by design. The report's detail line names the shape that drifted; fix the discovery step in `SignInReturnPatch.kt`, never hardcode the obfuscated names. With the receiver still dispatching a callback, stage 4 fails `signin_return_refront` instead — the case on 7.00.6.011, 7.00.0.107, 6.32.0.001 and 6.31.3.013 with the v1.8.0-dev.1 bundle (the patch takes effect on 7.1.4.003 only so far) |
 | `obfuscated_sak_checker` class names differ between builds | Renamed per build (`qsv` → `gtv` between 7.00.0.107 and 7.00.6.011) — that is why the scan exists |
 
 #### 3a. Inspecting drift (modern decompilation flow)
@@ -207,7 +207,9 @@ To ship before the device gate as a pre-release: fast-forward `dev` onto `main`
 plus the commit (`git push origin <branch>:dev`). Semantic-release publishes
 `x.y.z-dev.N` as a GitHub pre-release (`releases/latest` still points at the
 stable) and `open_pull_request.yml` opens a draft PR `dev` → `main` for the
-stable promotion once the device test passes.
+stable promotion once the device test passes — provided the repository
+setting "Allow GitHub Actions to create and approve pull requests" is on;
+otherwise it fails with a 403 and the PR has to be opened by hand.
 
 ## Hard rules (from AGENTS.md — still binding)
 

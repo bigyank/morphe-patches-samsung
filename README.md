@@ -154,7 +154,7 @@ Desktop-verified on 7.1.4.003; on-device confirmation is pending — please repo
 
 Each Health data-sharing screen (the sharing tile, the deep link, the set-up flow) first asks the app-wide "is this a Samsung device" check and hides itself otherwise. The patch finds those screens by their log line (`isHealthSharingAvailable: Not Samsung Device`) and rewrites only the results of that check inside them — the app-wide check itself is untouched, so nothing else changes and nothing tells Samsung's servers the phone is a Samsung. Samsung's account-country check stays, so server-side rules still apply.
 
-On a Samsung phone this changes nothing (the check already passes), which is why it ships default-on. A screen whose shape differs on a new build is skipped rather than failing the patch run. Desktop-verified on 7.1.4.003 (5 maker checks in 3 sharing screens); real-account sharing on a non-Samsung phone is untested here — please report. Adapted from [bearinmindcat/morphe-patches](https://github.com/bearinmindcat/morphe-patches).
+On a Samsung phone this changes nothing (the check already passes), which is why it ships default-on. A screen whose shape differs on a new build is skipped rather than failing the patch run. Desktop-verified on 7.1.4.003, 7.00.6.011 and 7.00.0.107 (5 maker results each); on 6.32.0.001 and 6.31.3.013 the sharing checks are shaped differently and the patch skips itself; real-account sharing on a non-Samsung phone is untested here — please report. Adapted from [bearinmindcat/morphe-patches](https://github.com/bearinmindcat/morphe-patches).
 
 </details>
 
@@ -171,7 +171,7 @@ The account patch sends sign-in through the browser. Samsung's sign-in SDK opens
 
 Every name on that path is obfuscated per build, so the patch reads the shapes from the bytecode (the callback slot from the receiver's own dispatch, the callback function from the screen that registers it, and its public accessor for the captured screen) and skips itself with a log line if any of them differ.
 
-Desktop-verified on 7.1.4.003; on-device confirmation is pending, so it ships in the **v1.8.0-dev.1 pre-release** rather than the latest stable — please report whether the tab closes for you.
+Desktop-verified on 7.1.4.003; on-device confirmation is pending, so it ships in the **v1.8.0-dev.1 pre-release** rather than the latest stable — please report whether the tab closes for you. It takes effect on **7.1.4.003 only**: on the four older supported builds (7.00.6.011 down to 6.31.3.013) the sign-in hand-off is shaped differently, so the patch skips itself there and the tab stays open as before.
 
 </details>
 

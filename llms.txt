@@ -19,4 +19,4 @@
 - Latest release: https://github.com/bigyank/morphe-patches-samsung/releases/latest
 - Target app: `com.sec.android.app.shealth` (Samsung Health 7.1.4.003, 7.00.6.011, 7.00.0.107, 6.32.0.001, 6.31.3.013), plus an experimental target for any other build (unverified)
 - Six default-on, dex-only patches: Knox integrity bypass, Samsung Account provider bypass, home promotion panel, Samsung diagnostics (analytics/DiagMon telemetry), Health data sharing on non-Samsung phones, return to Health after browser sign-in (the browser tab closes itself once sign-in completes)
-- Pre-release v1.8.0-dev.1: adds "return to Health after browser sign-in" (desktop-verified only, on-device confirmation pending). The stable v1.7.0 carries the other five
+- Pre-release v1.8.0-dev.1: adds "return to Health after browser sign-in" (desktop-verified only, on-device confirmation pending; takes effect on Health 7.1.4.003, skips itself on older builds). The stable v1.7.0 carries the other five
