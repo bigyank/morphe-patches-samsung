@@ -118,6 +118,8 @@ Same logic as [SamsungAppsPatcher](https://github.com/bigyank/SamsungAppsPatcher
 
 Samsung Health calls Samsung Account's `AccountManagerProvider`, which checks the APK signing certificate against an allowlist. Patched builds hit `SignatureInfoDbHelper … mismatched` in logcat.
 
+The string replacement makes Health behave as it does on a phone without the Samsung Account app: it signs in through the browser instead of asking that app, which rejects a re-signed Health. That allowlist lives in the account app and is separate from Knox, so the Knox bypass does not make this step redundant.
+
 | Layer | What it does |
 | :--- | :--- |
 | **Provider gates** | Stubs the `isAccountProviderSupported` / `getSupportAccountManagerProvider` methods so the provider path reports as unsupported |
@@ -155,6 +157,23 @@ On a Samsung phone this changes nothing (the check already passes), which is why
 
 </details>
 
+<details>
+<summary><b>Return to Health after browser sign-in</b>: the browser tab closes itself when sign-in completes</summary>
+
+<br>
+
+The account patch sends sign-in through the browser. Samsung's sign-in SDK opens the Samsung Account page in a browser tab (Chrome or Samsung Internet) that sits in Health's own task, on top of the sign-in screen. When the page is done it redirects to `sasdk://samsunghealthhybridweb/login`, which Android hands to Health's `ResponseReceiverActivity`. That activity only passes the result to the sign-in screen and finishes: nothing closes the tab or brings Health forward, so Health completes the login *behind* the browser and only shows it once the tab is closed. The account package rename plays no part in this — the redirect address is a literal and every class on the path is Health's own.
+
+| Layer | What it does |
+| :--- | :--- |
+| **Re-front** | After the redirect receiver hands the result to the waiting sign-in screen, it starts that screen on itself with `CLEAR_TOP \| SINGLE_TOP` and finishes. Everything stacked above the screen — the browser tab and the receiver — is dismissed; the screen resumes and closes itself once the sign-in completes |
+
+Every name on that path is obfuscated per build, so the patch reads the shapes from the bytecode (the callback slot from the receiver's own dispatch, the callback function from the screen that registers it, and its public accessor for the captured screen) and skips itself with a log line if any of them differ.
+
+Desktop-verified on 7.1.4.003; on-device confirmation is pending, so it ships in the **v1.8.0-dev.1 pre-release** rather than the latest stable — please report whether the tab closes for you.
+
+</details>
+
 ---
 
 ## Troubleshooting
@@ -186,10 +205,12 @@ Edge and Chrome Beta/Dev are **not** on Samsung's list.
 Store and update **Android System WebView**, then retry the Health sign-in.
 
 > [!NOTE]
-> After finishing the sign-in in the browser, the automatic redirect back
-> into Health may not fire (the callback actions carry the Samsung account
-> package name that the patch renames in the dex). Just reopen Health — it
-> picks up the login.
+> Health used to finish the login behind the browser tab and only show it
+> once you closed the tab. **Return to Health after browser sign-in** brings
+> Health back as soon as the browser hands over the result and dismisses the
+> tab. It is in the v1.8.0-dev.1 pre-release and desktop-verified only so
+> far — if the tab still stays open on a bundle from that pre-release,
+> please report it.
 
 ---
 
